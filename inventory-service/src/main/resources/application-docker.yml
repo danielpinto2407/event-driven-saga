@@ -1,0 +1,20 @@
+spring:
+  config:
+    activate:
+      on-profile: docker
+
+  datasource:
+    url: jdbc:postgresql://postgres-inventory:5432/inventorydb
+
+  kafka:
+    bootstrap-servers: kafka:29092
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://api-gateway:8080
+
+logging:
+  level:
+    com.ecommerce.inventory: INFO

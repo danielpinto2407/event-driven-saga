@@ -1,0 +1,21 @@
+spring:
+  config:
+    activate:
+      on-profile: docker
+
+  datasource:
+    url: jdbc:postgresql://postgres-order:5432/orderdb
+
+  kafka:
+    bootstrap-servers: kafka:29092
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://api-gateway:8080
+
+logging:
+  level:
+    com.ecommerce.order: INFO
+    org.hibernate.SQL: WARN

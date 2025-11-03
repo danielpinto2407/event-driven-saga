@@ -1,0 +1,14 @@
+spring:
+  config:
+    activate:
+      on-profile: docker
+
+  datasource:
+    url: jdbc:postgresql://postgres-notification:5432/notificationdb
+
+  kafka:
+    bootstrap-servers: kafka:29092
+
+logging:
+  level:
+    com.ecommerce.notification: INFO
